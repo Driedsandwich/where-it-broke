@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the first step that stops being equal. Check your algebra working in your browser.">
+  <meta name="color-scheme" content="light">
+  <title>Where It Broke</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell" id="top">
+    <header class="intro">
+      <div class="identity">
+        <span class="mark" aria-hidden="true">≠</span>
+        <h1>Where It Broke</h1>
+      </div>
+      <p class="tagline">Find your first algebra slip.</p>
+    </header>
+
+    <noscript><p class="load-note">Enable JavaScript to check your working.</p></noscript>
+    <p id="load-error" class="load-note" role="alert" hidden></p>
+    <form id="checker" class="workspace" aria-label="Algebra checker">
+      <section class="toolbar" aria-labelledby="samples-title">
+        <div class="sample-heading">
+          <h2 id="samples-title">Samples</h2>
+          <p>Test expression values · Match equation solutions</p>
+        </div>
+        <div class="sample-buttons">
+          <button type="button" data-sample="0" disabled>Sign slip</button>
+          <button type="button" data-sample="1" disabled>Dividing by x</button>
+          <button type="button" data-sample="2" disabled>Squaring both sides</button>
+          <button type="button" data-sample="3" disabled>Moving terms</button>
+        </div>
+      </section>
+
+      <div class="panes">
+        <section class="pane working" aria-labelledby="working-title">
+          <div class="pane-heading">
+            <h2 id="working-title"><label for="work">Working</label></h2>
+            <p id="work-help">Edit the whole block. One step per line.</p>
+          </div>
+          <div class="editor">
+            <div class="numbers" aria-hidden="true">
+              <div id="line-numbers">
+                <span>1</span><span>2</span><span>3</span><span>4</span>
+              </div>
+            </div>
+            <div id="line-highlight" class="line-highlight" aria-hidden="true" hidden></div>
+            <textarea id="work" rows="6" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="work-help" readonly>2(x + 2) + 3x - 7
+2x + 4 + 3x - 7
+2x - 4 + 3x - 7
+2x + 3x + 4 - 7</textarea>
+          </div>
+          <button id="check" class="check-button" type="submit" aria-controls="results" disabled>
+            <span aria-hidden="true">✓</span> Check
+          </button>
+        </section>
+
+        <section id="results" class="pane results" aria-labelledby="results-title">
+          <div class="pane-heading">
+            <h2 id="results-title">Step ladder</h2>
+            <p id="ladder-caption">Each rung compares two lines.</p>
+          </div>
+          <p id="announcement" class="visually-hidden" role="status" aria-atomic="true"></p>
+          <div id="first-line-issue"></div>
+          <ol id="steps" class="ladder" role="list" aria-label="Comparisons between lines"></ol>
+        </section>
+      </div>
+    </form>
+
+    <div class="details">
+      <section class="detail">
+        <h2>How it works</h2>
+        <p>A step should keep the value of an expression or the same set of solutions for an equation. The checker tests expression values at sample points and looks for solutions gained or lost between equations. Checking stops at the first issue. A clean check means the checker found no difference at the points it tried.</p>
+        <p>Use <code>x</code> and <code>y</code> as variables and <code>^</code> for powers. Your working stays in this browser.</p>
+      </section>
+
+      <section class="detail">
+        <h2>How testing shaped it</h2>
+        <p>Version 1 compared only the left sides of equations. Its false flags and missed changes led to the solution checks in version 2.</p>
+        <table class="benchmark" aria-label="Benchmark comparison">
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">v1</th><th scope="col">v2</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">First wrong line hit rate</th><td>29/36 (80.56%)</td><td>36/36 (100.00%)</td></tr>
+            <tr><th scope="row">False flags on correct derivations</th><td>18/36 (50.00%)</td><td>0/36 (0.00%)</td></tr>
+            <tr><th scope="row">Unreadable-input rate across all cases</th><td>6/78 (7.69%)</td><td>6/78 (7.69%)</td></tr>
+            <tr><th scope="row">Unreadable on supported input</th><td>0/72 (0.00%)</td><td>0/72 (0.00%)</td></tr>
+            <tr><th scope="row">Unreadable controls flagged at expected line</th><td>6/6 (100.00%)</td><td>6/6 (100.00%)</td></tr>
+          </tbody>
+        </table>
+        <ul class="changes">
+          <li>Comparing solutions caught first breaks that a left-side comparison missed.</li>
+          <li>Equivalent rearrangements passed when both equations kept the same solutions.</li>
+          <li>The same parser flagged the same six intentionally unreadable cases.</li>
+          <li>All supported cases remained readable after the equation checks changed.</li>
+          <li>Every unreadable control was still flagged on its expected line.</li>
+        </ul>
+        <p>These are automated tests run by the builder. No user study was part of the benchmark. <a href="./TESTING.md">Read the testing log</a>.</p>
+      </section>
+
+      <section class="detail">
+        <h2>For AI agents</h2>
+        <ul class="agent-links">
+          <li><a href="./llms.txt">llms.txt</a> describes when to call the checker and how to present the result.</li>
+          <li><a href="./api/first_wrong_line.json">API JSON Schema</a> defines the input and the possible results.</li>
+          <li><a href="./mcp/index.html">MCP folder</a> contains the local stdio server and its launch command.</li>
+        </ul>
+      </section>
+
+      <section class="detail">
+        <h2>Prior work</h2>
+        <p>The closest earlier tool was CheckMySteps (justinmath.com, 2019). It was a tool that compared algebra steps, produced counterexamples for expressions and equations, and suggested possible rule mistakes. Where It Broke shows only one counterexample at the first break, including a gained or lost solution when it detects one. The explanation and correction are left to the learner. <a href="https://www.justinmath.com/checkmysteps/">CheckMySteps project page</a>.</p>
+      </section>
+
+      <section class="detail">
+        <h2>Credits</h2>
+        <p>Built by a solo student entrant with AI coding agents (OpenAI Codex) writing the code and screen mock-ups under the entrant's direction.</p>
+        <p>The browser demo has no third-party libraries. Node.js built-ins (MIT, with separate bundled notices) power the tests and MCP server. Python’s <code>jsonschema</code> (MIT) was used for a one-off schema check. <a href="./NOTES.md">Licence and verification notes</a>.</p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <a href="./LICENSE">MIT licence</a>
+    </footer>
+  </main>
+  <script type="module">
+    async function start() {
+      if (location.protocol !== "file:") {
+        await import("./app.js");
+        return;
+      }
+      // Classic scripts can load from disk even where local ES module imports are blocked.
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "./offline.js";
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.append(script);
+      });
+      await globalThis.whereItBrokeOffline;
+    }
+
+    start().catch(() => {
+      const message = document.getElementById("load-error");
+      message.textContent = "The checker could not load. Keep all the site files together and reload this page.";
+      message.hidden = false;
+    });
+  </script>
+</body>
+</html>

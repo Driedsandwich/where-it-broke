@@ -1,0 +1,217 @@
+{
+  "seed": 20261212,
+  "cases": {
+    "wrong": 36,
+    "correct": 36,
+    "unreadableControls": 6,
+    "all": 78
+  },
+  "v1": {
+    "hitRate": {
+      "count": 29,
+      "total": 36,
+      "percent": "80.56%"
+    },
+    "falseFlagRate": {
+      "count": 18,
+      "total": 36,
+      "percent": "50.00%"
+    },
+    "unreadableInputRate": {
+      "count": 6,
+      "total": 78,
+      "percent": "7.69%"
+    },
+    "unreadableSupportedRate": {
+      "count": 0,
+      "total": 72,
+      "percent": "0.00%"
+    },
+    "unreadableControlsAtExpectedLine": {
+      "count": 6,
+      "total": 6,
+      "percent": "100.00%"
+    },
+    "missed": [
+      {
+        "id": "square-after-isolating",
+        "expectedLine": 3,
+        "actualLine": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "wrong-side-sign",
+        "expectedLine": 2,
+        "actualLine": null,
+        "kind": null
+      },
+      {
+        "id": "wrong-divisor",
+        "expectedLine": 3,
+        "actualLine": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "move-constant-same-left",
+        "expectedLine": 3,
+        "actualLine": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "move-variable-and-change-sign",
+        "expectedLine": 3,
+        "actualLine": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "divide-both-by-x",
+        "expectedLine": 3,
+        "actualLine": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "change-to-identity",
+        "expectedLine": 2,
+        "actualLine": null,
+        "kind": null
+      }
+    ],
+    "falseFlags": [
+      {
+        "id": "move-negative",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "move-to-zero",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "isolate-y",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "move-and-divide",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "different-multiplicity",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "identities",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "swap-sides",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "scale-by-decimal",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "constant-contradictions",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "move-variable",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "scale-by-negative",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "same-fractional-root",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "empty-solution-sets",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "expand-and-solve",
+        "line": 3,
+        "kind": "value-differs"
+      },
+      {
+        "id": "same-two-variable-curve",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "scale-two-variables",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "different-residual-factors",
+        "line": 2,
+        "kind": "value-differs"
+      },
+      {
+        "id": "same-pole",
+        "line": 2,
+        "kind": "value-differs"
+      }
+    ],
+    "unreadableInputs": [
+      "duplicate-equals",
+      "missing-parenthesis",
+      "mixed-chain",
+      "unsupported-operator",
+      "unsupported-variable",
+      "missing-operand"
+    ]
+  },
+  "v2": {
+    "hitRate": {
+      "count": 36,
+      "total": 36,
+      "percent": "100.00%"
+    },
+    "falseFlagRate": {
+      "count": 0,
+      "total": 36,
+      "percent": "0.00%"
+    },
+    "unreadableInputRate": {
+      "count": 6,
+      "total": 78,
+      "percent": "7.69%"
+    },
+    "unreadableSupportedRate": {
+      "count": 0,
+      "total": 72,
+      "percent": "0.00%"
+    },
+    "unreadableControlsAtExpectedLine": {
+      "count": 6,
+      "total": 6,
+      "percent": "100.00%"
+    },
+    "missed": [],
+    "falseFlags": [],
+    "unreadableInputs": [
+      "duplicate-equals",
+      "missing-parenthesis",
+      "mixed-chain",
+      "unsupported-operator",
+      "unsupported-variable",
+      "missing-operand"
+    ]
+  }
+}

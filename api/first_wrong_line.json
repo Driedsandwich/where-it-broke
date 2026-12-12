@@ -1,0 +1,105 @@
+{
+  "name": "first_wrong_line",
+  "description": "Compare expression values at test points and look for solutions gained or lost between equations. Checking stops at the first issue. Return counterexample evidence for a break or the position and message for unreadable input. Leave the explanation and correction to the learner.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["work"],
+    "properties": {
+      "work": {
+        "type": "string",
+        "description": "Algebra working with one expression or equation per line. Use at least two nonblank lines for a comparison."
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["issue"],
+    "additionalProperties": false,
+    "properties": {
+      "issue": {
+        "oneOf": [
+          { "type": "null", "description": "No issue found. This also covers empty input and a single readable step." },
+          {
+            "type": "object",
+            "required": ["line", "kind", "counterexample", "position", "message"],
+            "additionalProperties": false,
+            "properties": {
+              "line": { "$ref": "#/$defs/positiveInteger" },
+              "kind": { "const": "unreadable" },
+              "counterexample": { "type": "null" },
+              "position": { "$ref": "#/$defs/positiveInteger" },
+              "message": { "type": "string" }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["line", "kind", "counterexample"],
+            "additionalProperties": false,
+            "properties": {
+              "line": { "$ref": "#/$defs/positiveInteger" },
+              "kind": { "const": "value-differs" },
+              "counterexample": {
+                "type": "object",
+                "required": ["x", "prev", "curr", "skippedUndefined"],
+                "additionalProperties": false,
+                "properties": {
+                  "x": { "type": "number" },
+                  "y": { "type": "number" },
+                  "prev": { "type": "number" },
+                  "curr": { "type": "number" },
+                  "skippedUndefined": { "type": "integer", "minimum": 0 }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["line", "kind", "counterexample"],
+            "additionalProperties": false,
+            "properties": {
+              "line": { "$ref": "#/$defs/positiveInteger" },
+              "kind": { "enum": ["solutions-differ", "not-an-equivalence"] },
+              "counterexample": {
+                "type": "object",
+                "required": ["gained", "lost"],
+                "additionalProperties": false,
+                "properties": {
+                  "gained": { "$ref": "#/$defs/witnesses" },
+                  "lost": { "$ref": "#/$defs/witnesses" }
+                },
+                "anyOf": [
+                  { "properties": { "gained": { "minItems": 1 } } },
+                  { "properties": { "lost": { "minItems": 1 } } }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "$defs": {
+      "positiveInteger": { "type": "integer", "minimum": 1 },
+      "witnesses": {
+        "type": "array",
+        "maxItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "approximate": { "const": true },
+            "undefinedIn": { "enum": ["previous", "current"] }
+          },
+          "anyOf": [
+            { "required": ["x"] },
+            { "required": ["y"] }
+          ]
+        }
+      }
+    }
+  }
+}

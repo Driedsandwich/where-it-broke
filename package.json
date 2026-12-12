@@ -1,0 +1,11 @@
+{
+  "name": "first-wrong-line",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "bench": "node bench/run.js",
+    "mcp": "node mcp/server.js"
+  }
+}

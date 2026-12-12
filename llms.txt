@@ -1,0 +1,25 @@
+# Where It Broke
+
+Call the MCP tool first_wrong_line to review a learner's algebra working. Launch
+`node mcp/server.js` from this folder as a stdio subprocess. The tool definition
+and its input and output JSON Schemas are in api/first_wrong_line.json.
+
+Pass one string field, work, with one expression or one equation per line. Use
+the same kind throughout. Give at least two nonblank lines. The input accepts
+integer and decimal literals, lowercase x and y, + - * / ^, unary minus,
+parentheses, products such as 2x or 3(x+1), and one equals sign per equation.
+
+The checker compares expression values at test points and looks for solutions
+gained or lost between equations. Checking stops at the first issue.
+
+Read result.structuredContent.issue. A null issue means the checks found no
+issue. This also happens for empty input or a single readable step.
+With an issue, report only its 1-based physical line and the evidence returned by
+the tool. For value-differs, report the point and the two values. For
+solutions-differ or not-an-equivalence, pick one gained or lost witness. Say if
+a witness is approximate or a line is undefined there. For unreadable input,
+report the line, 1-based character position, and message.
+
+Say that checking stopped there and invite the learner to edit the line and
+check again. Leave the explanation, corrected steps, and final answer to the
+learner. A clean check is finite numerical evidence.
