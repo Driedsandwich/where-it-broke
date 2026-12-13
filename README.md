@@ -50,7 +50,7 @@ The closest earlier tool was CheckMySteps (justinmath.com, 2019). It was a tool 
 
 ## Credits
 
-Built by a solo student entrant with AI coding agents (OpenAI Codex) writing the code and screen mock-ups under the entrant's direction.
+Built by a solo student entrant. AI coding agents (OpenAI Codex) wrote the code and screen mock-ups under the entrant's direction. Claude Code (Anthropic) coordinated the agents, re-ran and reviewed the tests and screenshots, and recorded the demo video.
 
 The browser demo has no third-party libraries. Node.js built-ins (MIT, with separate bundled notices) power the tests and MCP server. Python’s `jsonschema` (MIT) was used for a one-off schema check. [Licence and verification notes](NOTES.md)
 
